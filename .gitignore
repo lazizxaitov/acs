@@ -1,0 +1,11 @@
+.next/
+node_modules/
+out/
+dist/
+.DS_Store
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Source brief provided for implementation, not required to run the website.
+ACS_Exploration_Complete_2_Languages*.docx
