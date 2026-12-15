@@ -1,21 +1,43 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap');
 
+@font-face {
+  font-family: "TT Norms Pro";
+  src: local("TT Norms Pro Regular"), local("TT Norms Pro");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TT Norms Pro";
+  src: local("TT Norms Pro Medium");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TT Norms Pro";
+  src: local("TT Norms Pro Bold");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
-  --ink: #13201f;
-  --pine: #102b29;
-  --deep: #071c1c;
-  --green: #1f5c52;
-  --mint: #a9d8c6;
-  --acid: #d9ed70;
-  --paper: #f2f1eb;
+  --ink: #144357;
+  --pine: #155459;
+  --deep: #103442;
+  --green: #155459;
+  --mint: #478188;
+  --acid: #c46e2a;
+  --paper: #f1f2f0;
   --white: #fff;
-  --line: rgba(19, 32, 31, .15);
-  --muted: #64706e;
+  --line: rgba(20, 67, 87, .15);
+  --muted: #59676c;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "TT Norms Pro", "DM Sans", sans-serif; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 .shell { width: min(1200px, calc(100% - 64px)); margin: 0 auto; }
@@ -29,7 +51,7 @@ button { font: inherit; }
 .brand-mark i { position: absolute; height: 1px; width: 32px; background: currentColor; left: 3px; transform: rotate(-28deg); }
 .brand-mark i:nth-child(1) { top: 10px; }.brand-mark i:nth-child(2) { top: 17px; }.brand-mark i:nth-child(3) { top: 24px; }
 .brand-copy { display: flex; flex-direction: column; line-height: 1; }
-.brand-copy b { font: 700 1.1rem/1 "Manrope"; letter-spacing: .18em; }
+.brand-copy b { font: 700 1.1rem/1 "TT Norms Pro", "Manrope"; letter-spacing: .18em; }
 .brand-copy em { margin-top: 5px; font-style: normal; font-size: .52rem; letter-spacing: .27em; opacity: .8; }
 .nav-wrap { display: flex; align-items: center; gap: 35px; }
 .nav-wrap nav { display: flex; align-items: center; gap: 30px; font-size: .88rem; }
@@ -40,14 +62,14 @@ button { font: inherit; }
 .menu-toggle { display: none; }
 
 .hero { position: relative; min-height: 790px; height: 100svh; max-height: 980px; background: var(--deep); color: white; overflow: hidden; }
-.hero-media { position: absolute; inset: 0; background: url('/hero-geology.png') center/cover no-repeat; animation: heroIn 1.4s ease both; }
+.hero-media { position: absolute; inset: 0; background: url('/images/mine.webp') center/cover no-repeat; animation: heroIn 1.4s ease both; }
 .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,20,21,.92) 0%, rgba(4,20,21,.72) 35%, rgba(4,20,21,.14) 68%, rgba(4,20,21,.05) 100%), linear-gradient(0deg, rgba(5,18,18,.7) 0, transparent 45%); }
 .hero-grid { position: absolute; inset: 96px 4vw 0; border-left: 1px solid rgba(255,255,255,.08); border-right: 1px solid rgba(255,255,255,.08); background: linear-gradient(90deg, transparent 33.3%, rgba(255,255,255,.06) 33.4%, transparent 33.5%, transparent 66.6%, rgba(255,255,255,.06) 66.7%, transparent 66.8%); }
 .hero-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 80px; }
 .eyebrow { margin: 0 0 24px; color: var(--green); text-transform: uppercase; letter-spacing: .19em; font-size: .72rem; font-weight: 600; }
 .eyebrow.light { color: var(--acid); }
-.hero h1, .experts-hero h1 { max-width: 820px; margin: 0; font: 500 clamp(4.2rem, 8.2vw, 8.5rem)/.9 "Manrope", sans-serif; letter-spacing: -.065em; }
-.hero-lead { max-width: 650px; margin: 32px 0 0; font: 400 clamp(1.12rem, 1.7vw, 1.45rem)/1.55 "Manrope"; color: rgba(255,255,255,.78); }
+.hero h1, .experts-hero h1 { max-width: 820px; margin: 0; font: 500 clamp(4.2rem, 8.2vw, 8.5rem)/.9 "TT Norms Pro", "Manrope", sans-serif; letter-spacing: -.065em; }
+.hero-lead { max-width: 650px; margin: 32px 0 0; font: 400 clamp(1.12rem, 1.7vw, 1.45rem)/1.55 "TT Norms Pro", "Manrope"; color: rgba(255,255,255,.78); }
 .hero-actions { display: flex; gap: 12px; margin-top: 40px; }
 .button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 28px; padding: 0 22px; font-size: .82rem; font-weight: 600; border: 1px solid transparent; transition: transform .2s, background .2s; }
 .button:hover { transform: translateY(-2px); }
@@ -69,43 +91,43 @@ button { font: inherit; }
 .intro { background: var(--paper); }
 .intro-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 100px; align-items: start; }
 .sticky-heading { position: sticky; top: 60px; }
-.section-heading h2 { margin: 0; font: 500 clamp(2.6rem, 4.7vw, 5.2rem)/1.01 "Manrope"; letter-spacing: -.055em; }
+.section-heading h2 { margin: 0; font: 500 clamp(2.6rem, 4.7vw, 5.2rem)/1.01 "TT Norms Pro", "Manrope"; letter-spacing: -.055em; }
 .section-heading.wide { max-width: 880px; }
 .section-lead { margin: 28px 0 0; max-width: 610px; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
 .principles { border-top: 1px solid var(--line); }
 .principle { display: grid; grid-template-columns: 54px 1fr; gap: 22px; padding: 36px 0; border-bottom: 1px solid var(--line); }
-.principle > span, .service-index { color: var(--green); font: 600 .7rem "Manrope"; letter-spacing: .1em; }
-.principle h3, .service-card h3, .role-card h3, .expert-grid h3, .method-grid h3 { margin: 0 0 10px; font: 600 1.3rem/1.2 "Manrope"; letter-spacing: -.02em; }
+.principle > span, .service-index { color: var(--green); font: 600 .7rem "TT Norms Pro", "Manrope"; letter-spacing: .1em; }
+.principle h3, .service-card h3, .role-card h3, .expert-grid h3, .method-grid h3 { margin: 0 0 10px; font: 600 1.3rem/1.2 "TT Norms Pro", "Manrope"; letter-spacing: -.02em; }
 .principle p, .service-card p, .role-card p, .expert-grid p, .method-grid p { margin: 0; color: var(--muted); line-height: 1.65; }
 
 .lifecycle { color: white; background: var(--deep); position: relative; overflow: hidden; }
-.lifecycle::after { content: ""; position: absolute; width: 500px; height: 500px; right: -180px; top: -220px; border: 1px solid rgba(217,237,112,.2); border-radius: 50%; box-shadow: 0 0 0 70px rgba(217,237,112,.04), 0 0 0 140px rgba(217,237,112,.03); }
+.lifecycle::after { content: ""; position: absolute; width: 500px; height: 500px; right: -180px; top: -220px; border: 1px solid rgba(196,110,42,.2); border-radius: 50%; box-shadow: 0 0 0 70px rgba(196,110,42,.04), 0 0 0 140px rgba(196,110,42,.03); }
 .lifecycle-track { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 78px; border-top: 1px solid rgba(255,255,255,.22); }
 .life-step { position: relative; padding: 34px 16px 0 0; min-height: 128px; }
-.life-step::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 0 7px rgba(217,237,112,.08); }
+.life-step::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 0 7px rgba(196,110,42,.08); }
 .life-step span { display: block; color: rgba(255,255,255,.4); font-size: .7rem; margin-bottom: 18px; }
-.life-step b { max-width: 150px; display: block; font: 500 .95rem/1.4 "Manrope"; }
+.life-step b { max-width: 150px; display: block; font: 500 .95rem/1.4 "TT Norms Pro", "Manrope"; }
 
-.services { background: #f8f8f4; }
+.services { background: #f8f9f7; }
 .split-heading { display: grid; grid-template-columns: 1.15fr .85fr; gap: 90px; align-items: end; }
 .service-grid { margin-top: 70px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .service-card { min-height: 360px; padding: 28px; display: flex; flex-direction: column; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .25s, transform .25s; }
 .service-card:hover { background: white; transform: translateY(-4px); box-shadow: 0 16px 45px rgba(13,39,37,.07); }
-.service-symbol { position: relative; width: 78px; height: 78px; margin: 48px 0 auto; border: 1px solid rgba(31,92,82,.23); border-radius: 50%; }
+.service-symbol { position: relative; width: 78px; height: 78px; margin: 48px 0 auto; border: 1px solid rgba(21,84,89,.23); border-radius: 50%; }
 .service-symbol::before, .service-symbol::after, .service-symbol i { content: ""; position: absolute; background: var(--green); opacity: .8; }
 .service-symbol::before { width: 1px; height: 58px; top: 10px; left: 38px; transform: rotate(38deg); }
 .service-symbol::after { width: 58px; height: 1px; left: 10px; top: 38px; transform: rotate(-18deg); }
 .service-symbol i:first-child { width: 8px; height: 8px; border-radius: 50%; left: 18px; top: 20px; }.service-symbol i:last-child { width: 5px; height: 5px; border-radius: 50%; right: 16px; bottom: 19px; }
 .service-card p { font-size: .92rem; }
 
-.region { background: #17483f; color: white; position: relative; overflow: hidden; }
+.region { background: #155459; color: white; position: relative; overflow: hidden; }
 .region-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 120px; align-items: end; }
 .region .section-lead { color: rgba(255,255,255,.62); }
-.region-art { position: absolute; inset: 0; opacity: .32; background: repeating-radial-gradient(ellipse at 80% 40%, transparent 0 44px, rgba(169,216,198,.26) 45px 46px); transform: rotate(-8deg) scale(1.2); }
+.region-art { position: absolute; inset: 0; opacity: .32; background: repeating-radial-gradient(ellipse at 80% 40%, transparent 0 44px, rgba(71,129,136,.26) 45px 46px); transform: rotate(-8deg) scale(1.2); }
 .region-data { padding-top: 80px; }
 .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.22); border-bottom: 1px solid rgba(255,255,255,.22); }
 .stat-grid div { padding: 28px 16px 26px 0; display: flex; flex-direction: column; }
-.stat-grid b { font: 500 3.5rem "Manrope"; color: var(--acid); letter-spacing: -.06em; }
+.stat-grid b { font: 500 3.5rem "TT Norms Pro", "Manrope"; color: var(--acid); letter-spacing: -.06em; }
 .stat-grid span { color: rgba(255,255,255,.55); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
 .country-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .country-list span { border: 1px solid rgba(255,255,255,.25); padding: 10px 13px; font-size: .75rem; }
@@ -121,28 +143,28 @@ button { font: inherit; }
 
 .experts-teaser { background: var(--paper); padding-top: 0; }
 .experts-box { background: var(--deep); color: white; padding: 72px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 90px; align-items: end; position: relative; overflow: hidden; }
-.experts-box::after { content: ""; position: absolute; width: 330px; height: 330px; right: -150px; top: -160px; border: 1px solid rgba(217,237,112,.25); border-radius: 50%; box-shadow: 0 0 0 50px rgba(217,237,112,.04), 0 0 0 100px rgba(217,237,112,.03); }
-.experts-box h2 { margin: 0; font: 500 clamp(2.5rem, 4.2vw, 4.7rem)/1 "Manrope"; letter-spacing: -.055em; }
+.experts-box::after { content: ""; position: absolute; width: 330px; height: 330px; right: -150px; top: -160px; border: 1px solid rgba(196,110,42,.25); border-radius: 50%; box-shadow: 0 0 0 50px rgba(196,110,42,.04), 0 0 0 100px rgba(196,110,42,.03); }
+.experts-box h2 { margin: 0; font: 500 clamp(2.5rem, 4.2vw, 4.7rem)/1 "TT Norms Pro", "Manrope"; letter-spacing: -.055em; }
 .experts-box > div:last-child { position: relative; z-index: 2; }.experts-box > div:last-child p { color: rgba(255,255,255,.6); line-height: 1.7; margin: 0 0 30px; }
 
-.contact { background: #b8d8ca; }
+.contact { background: #e2e4e1; }
 .contact-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 110px; align-items: end; }
-.contact h2 { margin: 0; font: 500 clamp(3.4rem, 6vw, 6.8rem)/.95 "Manrope"; letter-spacing: -.065em; }
-.contact-copy > p { margin: 0; color: #3c5d56; font-size: 1.05rem; line-height: 1.7; }
+.contact h2 { margin: 0; font: 500 clamp(3.4rem, 6vw, 6.8rem)/.95 "TT Norms Pro", "Manrope"; letter-spacing: -.065em; }
+.contact-copy > p { margin: 0; color: #455c65; font-size: 1.05rem; line-height: 1.7; }
 .contact-actions { display: flex; gap: 24px; align-items: center; margin-top: 32px; }.light-link { color: var(--deep); margin-top: 0; }
-.footer { background: #061717; color: white; padding: 62px 0 28px; }
+.footer { background: #144357; color: white; padding: 62px 0 28px; }
 .footer-top { display: grid; grid-template-columns: .8fr 1.2fr auto; gap: 50px; align-items: start; }
 .footer-top > p { max-width: 420px; margin: 0; color: rgba(255,255,255,.46); line-height: 1.6; }.footer-top > a:last-child { font-size: .78rem; color: rgba(255,255,255,.7); }
 .footer-bottom { display: flex; justify-content: space-between; margin-top: 70px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.35); font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; }
 
-.experts-hero { min-height: 700px; background: linear-gradient(120deg, #071b1b, #17483f); color: white; position: relative; overflow: hidden; }
+.experts-hero { min-height: 700px; background: linear-gradient(120deg, #144357, #155459); color: white; position: relative; overflow: hidden; }
 .experts-hero-content { position: relative; z-index: 2; padding-top: 190px; }
 .experts-hero h1 { max-width: 980px; font-size: clamp(4rem, 7.8vw, 7.8rem); }
 .experts-hero-content > p:last-child { max-width: 700px; color: rgba(255,255,255,.63); font-size: 1.12rem; line-height: 1.7; margin-top: 34px; }
 .back-link { display: inline-block; margin-bottom: 54px; color: rgba(255,255,255,.55); font-size: .8rem; }
-.experts-contours { position: absolute; width: 760px; height: 760px; right: -100px; top: -120px; border: 1px solid rgba(169,216,198,.18); border-radius: 48% 52% 60% 40%; transform: rotate(24deg); }
-.experts-contours i { position: absolute; inset: calc(var(--n) * 45px); border: 1px solid rgba(169,216,198,.15); border-radius: inherit; }.experts-contours i:nth-child(1){--n:1}.experts-contours i:nth-child(2){--n:2}.experts-contours i:nth-child(3){--n:3}.experts-contours i:nth-child(4){--n:4}
-.expert-sectors { background: #f8f8f4; }
+.experts-contours { position: absolute; width: 760px; height: 760px; right: -100px; top: -120px; border: 1px solid rgba(71,129,136,.18); border-radius: 48% 52% 60% 40%; transform: rotate(24deg); }
+.experts-contours i { position: absolute; inset: calc(var(--n) * 45px); border: 1px solid rgba(71,129,136,.15); border-radius: inherit; }.experts-contours i:nth-child(1){--n:1}.experts-contours i:nth-child(2){--n:2}.experts-contours i:nth-child(3){--n:3}.experts-contours i:nth-child(4){--n:4}
+.expert-sectors { background: #f8f9f7; }
 .expert-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 70px; border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
 .expert-grid article { min-height: 290px; padding: 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .expert-grid article > span { display: block; color: var(--green); font-size: .68rem; margin-bottom: 70px; }
@@ -151,7 +173,7 @@ button { font: inherit; }
 .method-grid article { padding: 34px 28px 0 0; border-right: 1px solid rgba(255,255,255,.12); min-height: 260px; }
 .method-grid b { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--acid); border-radius: 50%; color: var(--acid); margin-bottom: 46px; }
 .method-grid p { color: rgba(255,255,255,.5); }.method-grid h3 { color: white; }
-.expert-cta { background: #b8d8ca; }.expert-cta .shell { display: flex; justify-content: space-between; align-items: center; gap: 60px; }.expert-cta h2 { max-width: 800px; margin: 0; font: 500 clamp(3rem, 5vw, 5.8rem)/.98 "Manrope"; letter-spacing: -.06em; }
+.expert-cta { background: #e2e4e1; }.expert-cta .shell { display: flex; justify-content: space-between; align-items: center; gap: 60px; }.expert-cta h2 { max-width: 800px; margin: 0; font: 500 clamp(3rem, 5vw, 5.8rem)/.98 "TT Norms Pro", "Manrope"; letter-spacing: -.06em; }
 
 @keyframes heroIn { from { transform: scale(1.04); opacity: .5; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
@@ -178,4 +200,40 @@ button { font: inherit; }
   .stat-grid { grid-template-columns: 1fr; }.stat-grid div { border-bottom: 1px solid rgba(255,255,255,.15); }
   .contact-actions { align-items: flex-start; flex-direction: column; }.footer-top { grid-template-columns: 1fr; }.footer-bottom { flex-direction: column; gap: 10px; }
   .experts-hero { min-height: 720px; }.experts-hero-content { padding-top: 150px; }.experts-hero h1 { font-size: 3.65rem; }.experts-box { padding: 42px 24px; }
+}
+
+/* ACS brandbook palette and photographic treatment */
+.brand img { display: block; width: 126px; height: auto; }
+.brand .brand-light-bg { display: none; }
+.brand .brand-dark-bg { display: block; }
+.site-header { background: #144357; }
+.hero-media { inset: 96px 0 0; background-position: center 52%; }
+.hero-overlay {
+  top: 96px;
+  background: linear-gradient(90deg, rgba(12,43,55,.94) 0%, rgba(12,43,55,.79) 33%, rgba(12,43,55,.22) 69%, rgba(12,43,55,.08) 100%),
+    linear-gradient(0deg, rgba(12,43,55,.66), transparent 42%);
+}
+.eyebrow.light { color: #f0a75f; }
+.button.primary { background: #c46e2a; color: #fff; }
+.button.primary:hover { background: #a6531c; }
+.field-photos { background: #e2e4e1; }
+.field-photo-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; margin-top: 48px; }
+.field-photo-grid figure { margin: 0; min-width: 0; }
+.field-photo-grid img { display: block; width: 100%; height: clamp(220px, 26vw, 380px); object-fit: cover; }
+.field-photo-grid figcaption { padding: 16px 0; color: #144357; font-weight: 600; border-bottom: 1px solid var(--line); }
+.experts-hero { background: linear-gradient(90deg, rgba(12,43,55,.97), rgba(12,43,55,.78) 50%, rgba(12,43,55,.3)), url('/images/cores.webp') center / cover; }
+.experts-contours { display: none; }
+.photo-credits { text-transform: none; letter-spacing: normal; font-size: .8rem; color: rgba(255,255,255,.8); }
+.photo-credits summary { cursor: pointer; }
+.photo-credits ul { padding-left: 18px; line-height: 1.8; }
+.photo-credits a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .nav-wrap { top: 100%; min-height: calc(100svh - 96px); }
+  .field-photo-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .brand img { width: 108px; }
+  .hero-media, .hero-overlay { top: 82px; }
+  .nav-wrap { min-height: calc(100svh - 82px); }
+  .field-photo-grid { grid-template-columns: 1fr; gap: 18px; }
 }

@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useLanguage } from "@/lib/use-language";
 import { SiteHeader, Brand } from "@/components/site-header";
-import { content, Lang, partners } from "@/lib/content";
+import { FieldPhotos, PhotoCredits } from "@/components/field-photos";
+import { content, partners } from "@/lib/content";
 
 const Arrow = () => <span className="button-icon" aria-hidden="true">↗</span>;
 
 export default function Home() {
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useLanguage();
   const t = content[lang];
 
   return (
@@ -30,7 +31,7 @@ export default function Home() {
         </div>
         <div className="hero-foot shell">
           <span>{t.hero.proof}</span>
-          <span className="scroll-cue"><i /> Scroll</span>
+          <span className="scroll-cue"><i /> {{ en: "Scroll", ru: "Прокрутить", uz: "Pastga" }[lang]}</span>
         </div>
       </section>
 
@@ -70,6 +71,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <FieldPhotos lang={lang} />
 
       <section className="lifecycle section" aria-labelledby="lifecycle-title">
         <div className="shell">
@@ -170,8 +173,8 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <div className="shell footer-top"><Brand /><p>{t.footer}</p><a href="#top">Back to top ↑</a></div>
-        <div className="shell footer-bottom"><span>© {new Date().getFullYear()} ACS Exploration</span><span>Central Asia</span></div>
+        <div className="shell footer-top"><Brand /><p>{t.footer}</p><a href="#top">{{ en: "Back to top", ru: "Наверх", uz: "Yuqoriga" }[lang]} ↑</a></div>
+        <div className="shell footer-bottom"><span>© {new Date().getFullYear()} ACS Exploration</span><PhotoCredits lang={lang} /><span>{{ en: "Central Asia", ru: "Центральная Азия", uz: "Markaziy Osiyo" }[lang]}</span></div>
       </footer>
     </main>
   );

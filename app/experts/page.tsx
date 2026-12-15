@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useLanguage } from "@/lib/use-language";
 import { SiteHeader, Brand } from "@/components/site-header";
-import { content, Lang } from "@/lib/content";
+import { PhotoCredits } from "@/components/field-photos";
+import { content } from "@/lib/content";
 
 const expertContent = {
   en: {
@@ -33,58 +34,58 @@ const expertContent = {
   },
   ru: {
     eyebrow: "Независимая экспертиза",
-    title: "Глубокая экспертиза без лишних уровней.",
-    lead: "ACS объединяет старших специалистов для peer review, специализированных исследований и ключевых решений. Экспертная сеть формируется вокруг задачи, а не фиксированной корпоративной иерархии.",
+    title: "Опыт профильных специалистов для сложных решений.",
+    lead: "ACS объединяет опытных специалистов для независимой экспертной оценки, специализированных исследований и подготовки важных проектных решений. Состав экспертной сети определяется задачами каждого проекта.",
     sectorsTitle: "Профильные компетенции",
     sectors: [
-      ["Геология ресурсов", "Оценка минеральных ресурсов, доменирование, геостатистика и отчётность по CRIRSCO."],
-      ["Геофизика и геохимия", "Проектирование, интерпретация и интеграция данных в ранжированные цели."],
-      ["Геотехника и гидрогеология", "Раннее выявление рисков и исходные данные для проектных исследований."],
-      ["Металлургия и лаборатории", "Стратегия испытаний, координация лабораторий, протоколы опробования и проверка качества."],
-      ["Экономика исследований", "Технические данные для scoping, PEA, пред-ТЭО и ТЭО."],
-      ["Независимая проверка", "Peer review, due diligence, технический аудит и коммуникация рисков инвесторам."],
+      ["Геология ресурсов", "Оценка минеральных ресурсов, выделение геологических доменов, геостатистика и подготовка отчётности по принципам CRIRSCO."],
+      ["Геофизика и геохимия", "Проектирование исследований, интерпретация результатов и их объединение для ранжирования поисковых целей."],
+      ["Геотехника и гидрогеология", "Раннее выявление рисков и подготовка исходных данных для проектирования и планирования работ."],
+      ["Металлургия и лаборатории", "Планирование испытаний, координация лабораторий, протоколы опробования и проверка качества данных."],
+      ["Экономика проектов", "Технические материалы для концептуальных исследований, PEA, пред-ТЭО и ТЭО."],
+      ["Независимая проверка", "Экспертная оценка, комплексная проверка проектов, технический аудит и разъяснение рисков инвесторам."],
     ],
     methodKicker: "Как работает сеть",
-    methodTitle: "Прозрачная линия от фактов к решению.",
+    methodTitle: "От исходных данных к обоснованному решению.",
     method: [
-      ["Определяем", "Формулируем решение, пробелы в данных и точный объём экспертной работы."],
-      ["Собираем", "Подключаем нужные дисциплины с чёткой ответственностью."],
-      ["Проверяем", "Независимый peer review тестирует допущения, методы и существенные риски."],
-      ["Интегрируем", "Объединяем выводы в единую техническую рекомендацию."],
+      ["Определяем задачу", "Уточняем, какое решение требуется, каких данных не хватает и какие специалисты нужны."],
+      ["Формируем команду", "Привлекаем специалистов нужных направлений и закрепляем ответственность за результат."],
+      ["Проверяем", "Независимые эксперты проверяют допущения, методы и существенные риски."],
+      ["Объединяем выводы", "Формируем единую техническую рекомендацию на основе результатов проверки."],
     ],
-    cta: "Соберём правильную техническую команду для вашего следующего решения.",
+    cta: "Подберём техническую команду для вашего проекта.",
     button: "Обсудить объём работ",
     back: "Вернуться к обзору",
   },
   uz: {
     eyebrow: "Mustaqil ekspertiza",
-    title: "Ortiqcha bosqichlarsiz chuqur ekspertiza.",
-    lead: "ACS peer review, maxsus tadqiqotlar va muhim loyiha qarorlari uchun tajribali mutaxassislarni birlashtiradi. Tarmoq qat’iy korporativ tuzilma emas, vazifa atrofida shakllanadi.",
-    sectorsTitle: "Maxsus yo‘nalishlar",
+    title: "Murakkab qarorlar uchun tajribali mutaxassislar.",
+    lead: "ACS mustaqil baholash, maxsus tadqiqotlar va muhim loyiha qarorlari uchun tajribali mutaxassislarni birlashtiradi. Ekspertlar tarkibi har bir loyihaning vazifalariga qarab shakllantiriladi.",
+    sectorsTitle: "Mutaxassislik yo‘nalishlari",
     sectors: [
-      ["Resurs geologiyasi", "Mineral resurslarni baholash, domenlash, geostatistika va CRIRSCO hisobotlari."],
-      ["Geofizika va geokimyo", "Tadqiqot dizayni, talqin va maqsadlarni ustuvorlashtirish."],
-      ["Geotexnika va gidrogeologiya", "Xatarlarni erta aniqlash va loyiha tadqiqotlari uchun ma’lumotlar."],
-      ["Metallurgiya va laboratoriyalar", "Sinov strategiyasi, laboratoriya muvofiqlashtiruvi va sifat nazorati."],
-      ["Tadqiqot iqtisodiyoti", "Scoping, PEA, pre-feasibility va feasibility qarorlari uchun texnik ma’lumot."],
-      ["Mustaqil tekshiruv", "Peer review, due diligence, texnik audit va investorlar uchun xatarlar tahlili."],
+      ["Resurslar geologiyasi", "Mineral resurslarni baholash, geologik domenlarni ajratish, geostatistika va CRIRSCO tamoyillari asosida hisobot tayyorlash."],
+      ["Geofizika va geokimyo", "Tadqiqotlarni rejalashtirish, natijalarni talqin qilish va qidiruv obyektlarini ustuvorlik bo‘yicha saralash."],
+      ["Geotexnika va gidrogeologiya", "Xatarlarni erta aniqlash hamda loyihalash va rejalashtirish uchun boshlang‘ich ma’lumotlarni tayyorlash."],
+      ["Metallurgiya va laboratoriyalar", "Sinovlarni rejalashtirish, laboratoriyalar ishini muvofiqlashtirish, namuna olish tartiblari va ma’lumotlar sifatini tekshirish."],
+      ["Loyihalar iqtisodiyoti", "Konseptual tadqiqotlar, PEA, dastlabki TIA va TIA bo‘yicha qarorlar uchun texnik ma’lumotlar."],
+      ["Mustaqil tekshiruv", "Ekspert bahosi, loyihalarni kompleks tekshirish, texnik audit va xatarlarni investorlarga tushuntirish."],
     ],
     methodKicker: "Tarmoq qanday ishlaydi",
-    methodTitle: "Dalildan qarorgacha shaffof yo‘l.",
+    methodTitle: "Ma’lumotlardan asoslangan qarorgacha.",
     method: [
-      ["Aniqlash", "Qaror, ma’lumot bo‘shliqlari va ekspert ishining aniq hajmini belgilaymiz."],
-      ["Jamoa tuzish", "Kerakli yo‘nalishlarni aniq mas’uliyat bilan birlashtiramiz."],
-      ["Tekshirish", "Mustaqil peer review taxminlar, usullar va muhim xatarlarni sinaydi."],
-      ["Integratsiya", "Natijalarni yagona texnik tavsiyaga birlashtiramiz."],
+      ["Vazifani belgilaymiz", "Qanday qaror kerakligini, qaysi ma’lumotlar yetishmasligini va qanday mutaxassislar zarurligini aniqlaymiz."],
+      ["Jamoa tuzamiz", "Kerakli yo‘nalishdagi mutaxassislarni jalb qilib, mas’uliyatni aniq taqsimlaymiz."],
+      ["Tekshiramiz", "Mustaqil ekspertlar taxminlar, usullar va muhim xatarlarni tekshiradi."],
+      ["Xulosalarni birlashtiramiz", "Tekshiruv natijalari asosida yagona texnik tavsiya tayyorlaymiz."],
     ],
-    cta: "Keyingi qaroringiz uchun to‘g‘ri texnik jamoani tuzamiz.",
+    cta: "Loyihangiz uchun texnik jamoani tanlaymiz.",
     button: "Ish hajmini muhokama qilish",
     back: "Umumiy sahifaga qaytish",
   },
 };
 
 export default function ExpertsPage() {
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useLanguage();
   const base = content[lang];
   const t = expertContent[lang];
   return (
@@ -122,7 +123,7 @@ export default function ExpertsPage() {
       <section className="expert-cta section">
         <div className="shell"><h2>{t.cta}</h2><a className="button primary" href="https://www.linkedin.com/company/acs-exploration/" target="_blank" rel="noreferrer">{t.button}<span className="button-icon">↗</span></a></div>
       </section>
-      <footer className="footer"><div className="shell footer-top"><Brand /><p>{base.footer}</p><Link href="/">{t.back}</Link></div></footer>
+      <footer className="footer"><div className="shell footer-top"><Brand /><p>{base.footer}</p><Link href="/">{t.back}</Link></div><div className="shell footer-bottom"><PhotoCredits lang={lang} /></div></footer>
     </main>
   );
 }
